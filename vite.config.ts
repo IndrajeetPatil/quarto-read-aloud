@@ -18,8 +18,8 @@ export default defineConfig({
     objectWrap: "preserve",
     singleAttributePerLine: true,
     sortImports: {},
-    // rumdl owns Markdown.
-    ignorePatterns: [...GENERATED, "**/*.md", "pnpm-lock.yaml"],
+    // rumdl owns Markdown, and Tombi owns TOML (Oxfmt collapses short arrays).
+    ignorePatterns: [...GENERATED, "**/*.md", "**/*.toml", "pnpm-lock.yaml"],
   },
   lint: {
     plugins: [

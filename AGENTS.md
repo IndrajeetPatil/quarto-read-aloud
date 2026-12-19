@@ -14,7 +14,7 @@ with browser speech synthesis. Start with the [README](README.md).
 
 ## Setup and checks
 
-Install Quarto (the version in `.github/workflows/test.yaml`), then run
+Install Quarto (the version in `.github/workflows/test.yml`), then run
 `vp install` and `prek install`.
 
 | Command | Run it |
@@ -26,6 +26,11 @@ Install Quarto (the version in `.github/workflows/test.yaml`), then run
 
 Never lower a check to get green. Switch a lint rule off only with an
 `oxlint-disable-next-line` comment saying why.
+
+Lists sit one entry per line. Tombi (`tombi.toml`) formats TOML and keeps an
+array expanded when its last item has a trailing comma (Oxfmt skips TOML);
+ryl (`.ryl.toml`) forbids YAML flow sequences and mappings such as `[main]`,
+in YAML files and in Markdown and Quarto front matter. Both run as prek hooks.
 
 ## Conventions
 
