@@ -14,7 +14,7 @@ with browser speech synthesis. Start with the [README](README.md).
 
 ## Setup and checks
 
-Install Quarto (the version in `.github/workflows/test.yaml`), then run
+Install Quarto (the version in `.github/workflows/test.yml`), then run
 `vp install` and `prek install`.
 
 | Command | Run it |
