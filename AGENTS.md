@@ -39,6 +39,8 @@ in YAML files and in Markdown and Quarto front matter. Both run as prek hooks.
 - Keep the README's configuration table in step with the options the
   extension reads.
 - The extension version lives in `_extensions/read-aloud/_extension.yml`.
+- Keep `.github/workflows/actions.lock` in sync by running
+  `vp run actions-lock` after changing any workflow `uses:` reference.
 
 ## Learn from mistakes
 
