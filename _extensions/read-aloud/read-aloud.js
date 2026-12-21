@@ -88,7 +88,10 @@ window.RevealReadAloud = () => {
       /** @param {MouseEvent} event */
       const click = (event) => {
         event.stopPropagation();
-        if (utterance) return stop();
+        if (utterance) {
+          stop();
+          return;
+        }
         const text = notes();
         if (!supported || !text) {
           status.textContent = button.title;

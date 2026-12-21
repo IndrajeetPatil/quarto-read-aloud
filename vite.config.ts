@@ -1,13 +1,9 @@
 import { defineConfig } from "vite-plus";
 
-// Rendered decks and test output are never formatted or linted.
-const GENERATED = [
-  ".quarto/**",
-  "example.html",
-  "example_files/**",
-  "test-results/**",
-  "playwright-report/**",
-];
+// Keep the `fmt` and `lint` blocks as plain literals, without variables, spreads,
+// or function calls: `vp check`, `vp fmt`, and `vp lint` then read them without
+// running this file. Both tools already skip everything in .gitignore (rendered
+// decks and test output), so neither block repeats those paths.
 
 export default defineConfig({
   fmt: {
@@ -19,7 +15,12 @@ export default defineConfig({
     singleAttributePerLine: true,
     sortImports: {},
     // rumdl owns Markdown, and Tombi owns TOML (Oxfmt collapses short arrays).
-    ignorePatterns: [...GENERATED, "**/*.md", "**/*.toml", "pnpm-lock.yaml"],
+    ignorePatterns: [
+      "playwright-report/**",
+      "**/*.md",
+      "**/*.toml",
+      "pnpm-lock.yaml",
+    ],
   },
   lint: {
     plugins: [
@@ -40,7 +41,7 @@ export default defineConfig({
       browser: true,
       builtin: true,
     },
-    ignorePatterns: GENERATED,
+    ignorePatterns: ["playwright-report/**"],
     options: {
       typeAware: true,
       typeCheck: true,
